@@ -2,12 +2,12 @@ const HBP_IMG = new URL("../assets/HBP.jpg", import.meta.url).href
 const DISPATCH_IMG = new URL("../assets/Dispatch.JPG", import.meta.url).href
 const FMS_IMG = new URL("../assets/FMS.JPG", import.meta.url).href
 const PERSONAL_RADIO_IMG = new URL("../assets/PersonalRadio.png", import.meta.url).href
-const RESUME_URL = new URL("../assets/Shanmukh_Resume_GenAI.docx", import.meta.url).href
+const RESUME_URL = new URL("../assets/PVShanmukhKrishna-Ai_Engineer-resume.pdf", import.meta.url).href
 
 export const PERSONAL = {
     name: "Shanmukh Pudi",
-    title: "Full-Stack Developer & Automation Engineer",
-    tagline: "Building enterprise-grade systems that turn workflows into products.",
+    title: "AI Engineer | Agentic AI | Software Engineer",
+    tagline: "Building agentic systems that act safely on real business data.",
     email: "Shannu.pudi@outlook.com",
     location: "Visakhapatnam, Andhra Pradesh, India",
     github: "https://github.com/ShanmukhPudi",
@@ -17,9 +17,9 @@ export const PERSONAL = {
 }
 
 export const TYPED_STRINGS = [
-    "Frontend Developer",
-    "Generative AI",
-    "UI Developer",
+    "AI Engineer",
+    "Agentic AI",
+    "Forward Deployed Engineer",
     "Software Engineer",
     // "Full-Stack Developer",
     // "Automation Engineer",
@@ -28,11 +28,11 @@ export const TYPED_STRINGS = [
 ]
 
 export const ABOUT = {
-    bio: ["Hello! I'm Shanmukh, a Frontend Developer with 3+ years of production experience building the kind of software that people actually rely on - workflow systems, operations dashboards and data-driven interfaces that hold real businesses together. My stack is React, TypeScript and modern JavaScript, but what I actually sell is clarity: turning messy, manual processes into clean, fast, usable products.",
+    bio: ["Hello! I'm Shanmukh, an AI Engineer with 4+ years of production experience building the kind of software that people actually rely on - workflow systems, agent platforms and data-driven interfaces that hold real businesses together. Today that means MCP layers, agent gateways, approval gates and audit trails, so AI agents can act on enterprise data without bypassing business rules.",
     "___________________________________________________________________________",
     "I owned 6+ production systems shipped independently as a sole architect and sole maintainer. That means I've designed component libraries, wired up REST APIs, and kept things running in production without a team to lean on.",
     "___________________________________________________________________________",
-    "Right now I'm focused on growing as a Frontend developer - specifically in product companies where UI quality and user experience are taken seriously. If you care about what ships in the browser as much as what runs behind it, we'll get along just fine."],
+    "Right now I'm building multi-agent systems and orchestration: a central operations hub that registers, runs and monitors agents, and a RAG assistant that answers from my own notes with citations. If you need agents that are useful and safe in production, we'll get along just fine."],
       
     //   "Hey, I'm Shanmukh — a Software Engineer from Visakhapatnam, India, I started out wrangling Google Sheets and App Scripts, convincing spreadsheets to do things they were never meant to do, and somewhere along the way that turned into building full-on production systems.",
     // "Funny how that happens. I specialize in automation, enterprise workflows, and full-stack web apps — basically, if a process is slow, messy, or held together by copy-paste and prayers, I want to fix it. I genuinely enjoy the unglamorous stuff: the chaotic workflows, 'the we just use a spreadsheet for that' moments, the systems that somehow run a business but terrify everyone who touches them. That's my playground.",
@@ -127,39 +127,19 @@ export const TECH_STACK = [
   },
 ]
 
+// size drives the ember layout: "featured" (full row), "wide" (7/12), "narrow" (5/12), "half" (6/12), "compact" (3/12)
 export const PROJECTS = [
   {
-    id: 1,
-    title: "Hotel Booking App",
-    description: "A full-stack hotel booking platform with user authentication, hotel listings, room booking flow, and an admin panel for hotel management.",
-    tags: ["MongoDB", "Express", "React", "Node.js", "JWT"],
-    github: "https://github.com/ShanmukhPudi/glowing-adventure",
-    demo: "https://shanmukhpudi.github.io/glowing-adventure/",
-    status: "live",
+    id: 5,
+    title: "Central AI Operations Hub",
+    description: "A local-first control plane that registers, launches and monitors coding and business agents over the Agent Client Protocol: agent registry, run history, approval gates and persistent audit logs, with a RAG knowledge layer and a dashboard for projects, tasks and goals.",
+    tags: ["Python", "FastAPI", "ACP", "MCP", "SQLite", "React"],
+    github: null,
+    demo: null,
+    status: "In-development",
     featured: true,
-    image: HBP_IMG,
-  },
-  {
-    id: 2,
-    title: "Dispatch Management System",
-    description: "An enterprise-grade dispatch and WhatsApp automation system built to eliminate manual communication effort and streamline field operations.",
-    tags: ["React", "Node.js", "PostgreSQL", "WhatsApp API"],
-    github: null,
-    demo: null,
-    status: "In-development",
-    featured: false,
-    image: DISPATCH_IMG,
-  },
-  {
-    id: 3,
-    title: "Flow Management System",
-    description: "A production-grade FMS to orchestrate and streamline sales, purchase processes and inventory tracking across teams in real time.",
-    tags: ["React", "Python", "Firestore", "REST API"],
-    github: null,
-    demo: null,
-    status: "In-development",
-    featured: false,
-    image: FMS_IMG,
+    size: "featured",
+    image: null,
   },
   {
     id: 4,
@@ -170,19 +150,68 @@ export const PROJECTS = [
     demo: null,
     status: "live",
     featured: false,
+    size: "wide",
     image: PERSONAL_RADIO_IMG,
+  },
+  {
+    id: 6,
+    title: "AI Fashion Try-On",
+    description: "A virtual try-on and styling assistant: see a garment on your own photo, then get outfit suggestions that match what you already own.",
+    tags: ["Python", "MediaPipe", "React", "GenAI"],
+    github: null,
+    demo: null,
+    status: "In-development",
+    featured: false,
+    size: "narrow",
+    image: null,
+  },
+  {
+    id: 3,
+    title: "Flow Management System",
+    description: "A production-grade FMS to orchestrate and streamline sales, purchase processes and inventory tracking across teams in real time.",
+    tags: ["React", "Python", "Firestore", "REST API"],
+    github: null,
+    demo: null,
+    status: "In-development",
+    featured: false,
+    size: "half",
+    image: FMS_IMG,
+  },
+  {
+    id: 1,
+    title: "Hotel Booking App",
+    description: "Full-stack booking platform with auth, listings, a room booking flow and an admin panel.",
+    tags: ["MongoDB", "Express", "React", "Node.js", "JWT"],
+    github: "https://github.com/ShanmukhPudi/glowing-adventure",
+    demo: "https://shanmukhpudi.github.io/glowing-adventure/",
+    status: "live",
+    featured: false,
+    size: "compact",
+    image: HBP_IMG,
+  },
+  {
+    id: 2,
+    title: "Dispatch Management System",
+    description: "Dispatch and WhatsApp automation that removed manual messaging from field operations.",
+    tags: ["React", "Node.js", "PostgreSQL", "WhatsApp API"],
+    github: null,
+    demo: null,
+    status: "In-development",
+    featured: false,
+    size: "compact",
+    image: DISPATCH_IMG,
   },
 ]
 
 export const EXPERIENCE = [
   {
     id: 1,
-    role: "UI Dev ➡ GenAI Engineer",
+    role: "AI Engineer",
     company: "PrasadityaIdea",
     location: "Hyderabad, India",
     duration: "Aug 2026 - Present",
     current: true,
-    summary: "Three competing designs in, one clear direction out, built as reusable components for the whole software suite. React · TypeScript · Component Design · Design Reconciliation · Finance UX · ERP",
+    summary: "Built a central AI hub with HITL approvals and real-time logs, MCP layers over enterprise apps, and an agent gateway exposing 8 tools behind per-tenant switches, scoped permissions and audit logging. Model routing keeps confidential data on local open-source LLMs.",
   },
   {
     id: 2,
@@ -191,7 +220,7 @@ export const EXPERIENCE = [
     location: "Visakhapatnam, India",
     duration: "Oct 2023 - Apr 2026",
     current: false,
-    summary: "Built workflow automation, ETL pipelines, OCR document processing and REST integrations, plus full-stack internal tools that cut manual work across teams.",
+    summary: "Automated payroll, inventory and reporting workflows (39 hours of manual work saved per month), built ETL pipelines and OCR processing for 2,500 documents a month, and owned internal tools end to end.",
   },
   {
     id: 3,
@@ -209,7 +238,7 @@ export const EDUCATION = "Computer Science Engineering Graduate - JNTU, 2022."
 export const ACHIEVEMENTS =[
   { value: "70%", label: "Manual effort reduced" },
   { value: "140%", label: "Communication efficiency boost" },
-  { value: "3+", label: "Years of production experience" },
+  { value: "4+", label: "Years of production experience" },
   {value: "10+", label: "Systems built and deployed" },
 ]
 
