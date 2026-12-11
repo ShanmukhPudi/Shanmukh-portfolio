@@ -214,7 +214,7 @@ html[data-realm="ember"] body {
 }
 
 /* ---------- stats ---------- */
-.ember .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1.5px solid var(--line-strong); }
+.ember .stats { display: grid; grid-template-columns: 0.8fr 0.8fr 1fr 1.35fr 1.15fr; border-block: 1.5px solid var(--line-strong); }
 .ember .stat { padding: 32px 24px; border-left: 1px solid var(--line); }
 .ember .stat:first-child { border-left: 0; padding-left: 0; }
 .ember .stat-num { font-size: clamp(2.8rem, 5vw, 4.4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
@@ -344,6 +344,7 @@ html[data-realm="ember"] body {
   .ember .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ember .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
   .ember .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .ember .stat:last-child { grid-column: span 2; }
   .ember .card.size-featured { flex-direction: column; }
   .ember .card.size-wide,
   .ember .card.size-narrow,

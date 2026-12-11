@@ -40,7 +40,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.9 }}
           >
-            I build agentic systems that act safely on real business data: MCP layers, agent gateways, approval gates and audit trails. Four years of production work, from workflow automation to multi-agent platforms.
+            I turn messy manual workflows into fast, clear products. Four years of production work, six systems owned end to end.
           </motion.p>
           <motion.div
             className="cta-row"
