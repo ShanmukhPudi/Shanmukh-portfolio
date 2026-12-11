@@ -7,6 +7,10 @@ const Stats = () => (
       <div className="stat-label">Years in production</div>
     </div>
     <div className="stat">
+      <div className="stat-num">6+</div>
+      <div className="stat-label">Systems owned solo</div>
+    </div>
+    <div className="stat">
       <div className="stat-num">39h</div>
       <div className="stat-label">Manual work automated monthly</div>
     </div>
