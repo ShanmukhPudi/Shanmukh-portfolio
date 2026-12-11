@@ -232,17 +232,25 @@ html[data-realm="ember"] body {
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
   transition: border-color 0.3s, transform 0.4s var(--ease);
 }
-.ember .card.featured { grid-column: span 12; flex-direction: row; }
-.ember .card.c-a { grid-column: span 7; }
-.ember .card.c-b { grid-column: span 5; }
+.ember .card.size-featured { grid-column: span 12; flex-direction: row; }
+.ember .card.size-wide { grid-column: span 7; }
+.ember .card.size-narrow { grid-column: span 5; }
+.ember .card.size-half { grid-column: span 6; }
+.ember .card.size-compact { grid-column: span 3; }
 .ember .card::before {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.3s;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 20%, transparent), transparent 62%);
 }
 .ember .card-media { overflow: hidden; background: #0B0D12; }
-.ember .card.featured .card-media { flex: 7 1 0; }
-.ember .card:not(.featured) .card-media { height: clamp(200px, 22vw, 280px); }
-.ember .card.featured .card-body { flex: 5 1 0; justify-content: center; }
+.ember .card.size-featured .card-media { flex: 7 1 0; }
+.ember .card:not(.size-featured) .card-media { height: clamp(200px, 22vw, 280px); }
+.ember .card.size-featured .card-body { flex: 5 1 0; justify-content: center; }
+/* compact cards: half-height media, tighter type, so older work stays visible without competing */
+.ember .card.size-compact .card-media { height: clamp(120px, 11vw, 150px); }
+.ember .card.size-compact .card-body { gap: 10px; padding: clamp(18px, 2vw, 24px); }
+.ember .card.size-compact h3 { font-size: clamp(1.15rem, 1.5vw, 1.35rem); }
+.ember .card.size-compact p { font-size: 0.9375rem; line-height: 1.5; }
+.ember .card.size-compact .card-links a { min-height: 36px; }
 .ember .card-media img {
   width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover;
   filter: grayscale(1) contrast(1.05) brightness(0.92);
@@ -266,6 +274,27 @@ html[data-realm="ember"] body {
   .ember .card:hover::before { opacity: 1; }
   .ember .card:hover .card-media img { filter: none; transform: scale(1.04); }
 }
+
+/* ---------- drawn covers (projects without screenshots) ---------- */
+.ember .cover { display: block; width: 100%; height: 100%; background: #0B0D12; }
+.ember .cv-dot { fill: rgba(236, 238, 242, 0.14); }
+.ember .cv-edge { stroke: rgba(236, 238, 242, 0.22); stroke-width: 1.5; }
+.ember .cv-flow { stroke: #FFB020; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 26; animation: cv-flow 2.4s linear infinite; }
+.ember .cv-ring { fill: none; stroke: rgba(255, 176, 32, 0.35); stroke-width: 1; stroke-dasharray: 3 6; transform-origin: 350px 234px; animation: cv-spin 24s linear infinite; }
+.ember .cv-hub { fill: #12151C; stroke: #FFB020; stroke-width: 2; }
+.ember .cv-hub-label { fill: #ECEEF2; font: 600 13px var(--font-mono); letter-spacing: 0.14em; }
+.ember .cv-node { fill: #0B0D12; stroke: #ECEEF2; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: cv-pulse 3s var(--ease) infinite; }
+.ember .cv-gate { fill: #FFB020; }
+.ember .cv-label { fill: rgba(236, 238, 242, 0.6); font: 500 12px var(--font-mono); letter-spacing: 0.08em; }
+.ember .cv-garment { fill: rgba(255, 176, 32, 0.08); stroke: #FFB020; stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: cv-draw 5s var(--ease) infinite; }
+.ember .cv-joint { fill: #ECEEF2; }
+.ember .cv-head { fill: none; stroke: #ECEEF2; stroke-width: 2; }
+.ember .cv-scan { fill: #FFB020; opacity: 0.7; animation: cv-scan 4s var(--ease) infinite alternate; }
+@keyframes cv-flow { to { stroke-dashoffset: -64; } }
+@keyframes cv-spin { to { transform: rotate(360deg); } }
+@keyframes cv-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@keyframes cv-draw { 0% { stroke-dashoffset: 1200; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1200; } }
+@keyframes cv-scan { from { transform: translateY(40px); } to { transform: translateY(430px); } }
 
 /* ---------- stack ---------- */
 .ember .stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); border-top: 1.5px solid var(--line-strong); padding-top: 32px; }
@@ -315,9 +344,11 @@ html[data-realm="ember"] body {
   .ember .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ember .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
   .ember .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .ember .card.featured { flex-direction: column; }
-  .ember .card.c-a,
-  .ember .card.c-b { grid-column: span 12; }
+  .ember .card.size-featured { flex-direction: column; }
+  .ember .card.size-wide,
+  .ember .card.size-narrow,
+  .ember .card.size-half { grid-column: span 12; }
+  .ember .card.size-compact { grid-column: span 6; }
   .ember .stack-grid { grid-template-columns: 1fr; }
   .ember .path-row { grid-template-columns: 1fr; gap: 8px; }
   .ember .path-row .summary { margin-top: 8px; }
@@ -325,6 +356,7 @@ html[data-realm="ember"] body {
 
 @media (max-width: 480px) {
   .ember .chip-btn { padding: 0 14px; }
+  .ember .card.size-compact { grid-column: span 12; }
   .ember .btn { width: 100%; justify-content: center; }
   .ember .hero .cta-row > span { width: 100%; }
 }
@@ -332,4 +364,6 @@ html[data-realm="ember"] body {
 @media (prefers-reduced-motion: reduce) {
   .ember .marquee-track { animation: none; }
   .ember .card, .ember .card-media img { transition: none; }
+  .ember .cover * { animation: none !important; }
+  .ember .cv-garment { stroke-dashoffset: 0; }
 }

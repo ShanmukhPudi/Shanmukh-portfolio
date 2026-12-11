@@ -1,9 +1,9 @@
 import { MaskLines, FadeUp } from "../ui/Reveal"
 
 const GROUPS = [
-  { n: "01", title: "Frontend", items: ["React", "JavaScript", "Tailwind CSS", "Framer Motion", "Vite"] },
-  { n: "02", title: "Backend and data", items: ["Node.js", "Express", "MongoDB", "PostgreSQL", "Firestore", "Python", "JWT / RBAC", "Google Apps Script"] },
-  { n: "03", title: "GenAI", items: ["LangChain / LangGraph", "ChromaDB", "Gemini API"] },
+  { n: "01", title: "Agentic AI", items: ["Multi-agent orchestration", "MCP / ACP", "LangGraph / LangChain", "RAG and embeddings", "Tool calling", "Human-in-the-loop"] },
+  { n: "02", title: "Backend and data", items: ["Python", "FastAPI", "Node.js", "TypeScript", "PostgreSQL", "ChromaDB", "JWT / RBAC"] },
+  { n: "03", title: "Frontend and platform", items: ["React", "Next.js", "Tailwind CSS", "Docker", "CI/CD", "Cloudflare Workers"] },
 ]
 
 const ALL = GROUPS.flatMap((g) => g.items)

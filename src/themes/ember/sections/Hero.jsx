@@ -21,7 +21,7 @@ const Hero = () => {
           <MaskLines
             as="p"
             className="eyebrow"
-            lines={["Frontend Developer / React / GenAI"]}
+            lines={["AI Engineer / Agentic AI / Software Engineer"]}
             inView={false}
             delay={0.1}
           />
@@ -40,7 +40,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.9 }}
           >
-            I turn messy manual workflows into fast, clear products. Three years of production work, six systems owned end to end.
+            I build agentic systems that act safely on real business data: MCP layers, agent gateways, approval gates and audit trails. Four years of production work, from workflow automation to multi-agent platforms.
           </motion.p>
           <motion.div
             className="cta-row"
@@ -54,7 +54,7 @@ const Hero = () => {
               </a>
             </Magnetic>
             <Magnetic>
-              <a className="btn btn-ghost" href={PERSONAL.resume} download>
+              <a className="btn btn-ghost" href={PERSONAL.resume} download="PVShanmukhKrishna-Ai_Engineer-resume.pdf">
                 Resume <Download size={16} aria-hidden="true" />
               </a>
             </Magnetic>
